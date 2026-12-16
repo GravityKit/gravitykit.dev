@@ -22,6 +22,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { findProblems, rewriteHookPage } from './lib/dynamic-hooks.mjs';
+import { toPathFragments } from './lib/ignore-files.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -755,6 +756,8 @@ function generateHooksDocs(product, config, options) {
         ? [...product.ignoreHooks]
         : [...hooksConfig.ignoreHooks, ...product.ignoreHooks];
     }
+
+    hooksConfig.ignoreFiles = toPathFragments(hooksConfig.ignoreFiles, inputDir);
 
     const configPath = path.join(tempWorkDir, 'wp-hooks-doc.json');
     fs.writeFileSync(configPath, JSON.stringify(hooksConfig, null, 2));
