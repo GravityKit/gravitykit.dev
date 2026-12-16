@@ -32,6 +32,24 @@ Local hook generation needs **PHP 8.3+** (the system `php` may be older; point a
 a newer binary). Sidebars are filesystem-generated, so a new category folder with
 a `_category_.json` appears in the sidebar with no config change.
 
+## Hooks with a variable in their name
+
+`gravityview/approve_entries/{$action}` runs as `gravityview/approve_entries/approved`, and
+people search for that second name. `scripts/lib/dynamic-hooks.mjs` gives these pages a
+readable name and a "Hook names" section, for every product, including ones we do not own.
+
+- **The real names come from `dynamic-hooks.json`**, because the code does not list them. Read
+  them in the product source; do not guess. The key is the page path:
+  `<product>/<actions|filters>/<page id>`.
+- **`vars`** describes each variable: a `label`, the `values`, and `open: true` when other values
+  work too. `{"list": "…"}` reuses an entry from `lists`.
+- **`template`** replaces a name the parser cannot read, such as `$gform_after_submission_args`.
+  **`names`** adds names the variables do not produce. **`suffixes`** explains
+  `gform_after_submission_{$form_id}`. **`skip`** holds the reason a page keeps its variable name.
+- `hooks:generate` prints a `::warning::` for a key with no page, a page still named after a
+  variable, and two pages with one name. Warnings never stop a deploy.
+- Page ids and URLs never change. `hooks.json` gets the same names in `names`, which Docs-MCP reads.
+
 ## CSS design tokens: two artifacts
 
 `npm run tokens:generate` writes both from the same registry read:

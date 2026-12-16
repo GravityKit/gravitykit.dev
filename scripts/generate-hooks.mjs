@@ -21,6 +21,8 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { findProblems, rewriteHookPage } from './lib/dynamic-hooks.mjs';
+import { toPathFragments } from './lib/ignore-files.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -631,6 +633,31 @@ function removeEmptySections(outputDir) {
 }
 
 /**
+ * Rewrite the pages of hooks whose name holds a variable. See scripts/lib/dynamic-hooks.mjs.
+ * @param {string} productId
+ * @param {string} outputDir
+ * @param {{lists: object, hooks: object}} overlay
+ * @returns {Array<{key: string, name: string, isUnnamed: boolean}>}
+ */
+function applyDynamicHookNames(productId, outputDir, overlay) {
+  const pages = [];
+  for (const type of ['actions', 'filters']) {
+    const dir = path.join(outputDir, type);
+    if (!fs.existsSync(dir)) continue;
+
+    for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.md') && f !== 'index.md')) {
+      const key = `${productId}/${type}/${file.replace(/\.md$/, '')}`;
+      const filePath = path.join(dir, file);
+      const original = fs.readFileSync(filePath, 'utf8');
+      const { markdown, name, isUnnamed } = rewriteHookPage(original, overlay.hooks[key], overlay.lists);
+      if (markdown !== original) fs.writeFileSync(filePath, markdown);
+      pages.push({ key, name, isUnnamed });
+    }
+  }
+  return pages;
+}
+
+/**
  * Escape special regex characters in a string.
  * @param {string} value
  * @returns {string}
@@ -730,6 +757,8 @@ function generateHooksDocs(product, config, options) {
         : [...hooksConfig.ignoreHooks, ...product.ignoreHooks];
     }
 
+    hooksConfig.ignoreFiles = toPathFragments(hooksConfig.ignoreFiles, inputDir);
+
     const configPath = path.join(tempWorkDir, 'wp-hooks-doc.json');
     fs.writeFileSync(configPath, JSON.stringify(hooksConfig, null, 2));
 
@@ -804,6 +833,9 @@ function generateHooksDocs(product, config, options) {
     // Remove empty sections like "## Returns" with no content
     removeEmptySections(finalOutputDir);
 
+    // Give hooks with a variable in their name a readable name, and list their real names
+    const hookPages = applyDynamicHookNames(product.id, finalOutputDir, options.dynamicHooks);
+
     // Generate index.md for the product and subdirectories
     generateProductIndex(product, finalOutputDir);
     generateActionsIndex(product, finalOutputDir);
@@ -813,7 +845,7 @@ function generateHooksDocs(product, config, options) {
     generateCategoryJson(path.join(finalOutputDir, 'actions'), 'Actions', 2);
     generateCategoryJson(path.join(finalOutputDir, 'filters'), 'Filters', 3);
 
-    return { ok: true, id: product.id, action: 'generated' };
+    return { ok: true, id: product.id, action: 'generated', hookPages };
   } finally {
     // Clean up temp directory
     deleteDirRecursive(tempWorkDir);
@@ -1221,6 +1253,8 @@ async function main() {
     logWarning('DRY RUN MODE - No files will be created or modified');
   }
 
+  options.dynamicHooks = JSON.parse(fs.readFileSync(path.join(PROJECT_ROOT, 'dynamic-hooks.json'), 'utf8'));
+
   const results = [];
   for (const product of products) {
     const result = generateHooksDocs(product, config, options);
@@ -1236,6 +1270,15 @@ async function main() {
   if (!options.dryRun && results.some((r) => r.ok)) {
     generateMainIndex(config, results);
   }
+
+  // `::warning::` shows on the GitHub Actions run. A stale entry should not stop a deploy.
+  const documented = results.filter((r) => r.hookPages);
+  const problems = findProblems(
+    options.dynamicHooks,
+    documented.flatMap((r) => r.hookPages),
+    documented.map((r) => r.id),
+  );
+  problems.forEach((problem) => console.log(`::warning::${problem}`));
 
   // Clean up temp work directory
   const tempWorkRoot = path.join(PROJECT_ROOT, '.tmp-hooks-work');

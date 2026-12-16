@@ -1,0 +1,1058 @@
+{
+  "lists": {
+    "gravityview-field-types": {
+      "label": "field type",
+      "open": true,
+      "values": ["address", "calculation", "captcha", "chainedselect", "checkbox", "consent", "created_by", "creditcard", "currency", "custom", "date", "date_created", "date_updated", "delete_link", "edit_link", "email", "entry_approval", "entry_link", "fileupload", "gravatar", "gravity_forms", "gravityview_view", "hidden", "html", "id", "image_choice", "ip", "is_approved", "is_fulfilled", "is_read", "is_starred", "list", "multi_choice", "multiselect", "name", "notes", "number", "option", "other_entries", "page", "password", "payment_amount", "payment_date", "payment_method", "payment_status", "phone", "pipe_recorder", "post_category", "post_content", "post_custom_field", "post_excerpt", "post_id", "post_image", "post_tags", "post_title", "product", "quantity", "quiz", "quiz_score", "radio", "repeater", "section", "select", "sequence", "shipping", "source_id", "source_url", "survey", "text", "textarea", "time", "total", "transaction_id", "transaction_type", "unsubscribe", "user_activation", "username", "website", "workflow_current_status_timestamp", "workflow_final_status", "workflow_step"]
+    },
+    "gravity-forms-field-types": {
+      "label": "Gravity Forms field type",
+      "open": true,
+      "values": ["address", "calculation", "captcha", "checkbox", "consent", "creditcard", "date", "donation", "email", "fileupload", "hidden", "hiddenproduct", "honeypot", "html", "image_choice", "list", "multi_choice", "multiselect", "name", "number", "option", "page", "password", "phone", "post_category", "post_content", "post_custom_field", "post_excerpt", "post_image", "post_tags", "post_title", "price", "product", "quantity", "radio", "repeater", "section", "select", "shipping", "singleproduct", "singleshipping", "slider", "submit", "text", "textarea", "time", "total", "website"]
+    },
+    "setting-types": {
+      "label": "setting type",
+      "open": true,
+      "values": ["checkbox", "checkboxes", "hidden", "html", "multiselect", "number", "radio", "select", "text", "textarea"]
+    },
+    "gravityflow-step-types": {
+      "label": "workflow step type",
+      "open": true,
+      "values": ["activecampaign", "agilecrm", "approval", "aweber", "batchbook", "breeze", "brevo", "campaign_monitor", "campfire", "capsulecrm", "choice_routing", "cleverreach", "constant_contact", "constantcontact", "convertkit", "drip", "dropbox", "emailoctopus", "emma", "freshbooks", "getresponse", "gfhubspot", "helpscout", "highrise", "hipchat", "hubspot", "icontact", "madmimi", "mailchimp", "notification", "partial_entry_submission", "paypal_checkout_capture", "pipedrive", "pods", "post_creation", "post_update", "salesforce", "sendinblue", "slack", "slicedinvoices", "sprout_invoices", "trello", "twilio", "update_user", "user_input", "user_registration", "webhook", "workflow_complete", "workflow_start", "zapier", "zohocrm"]
+    },
+    "gravityactions-templates": {
+      "label": "template path",
+      "open": true,
+      "values": ["edit/step-1", "edit/step-2", "edit/step-3", "edit/step-calculating", "edit/step-processing", "edit/step-complete", "email/step-1", "email/step-2", "email/step-processing", "email/step-complete", "modal/error"]
+    },
+    "gravityactions-actions": {
+      "label": "bulk action",
+      "open": true,
+      "values": ["gk-bulk-edit-entries", "gk-bulk-email"]
+    },
+    "gravityedit-input-types": {
+      "label": "type of inline edit input",
+      "open": true,
+      "values": ["address", "checklist", "select2", "date", "email", "entry_tags", "file", "text", "image_choice", "gvlist", "select", "multiselect", "radiolist", "name", "tel", "product", "survey", "textarea", "gvtime", "url"]
+    },
+    "foundation-settings": {
+      "label": "settings section, usually a product",
+      "open": true,
+      "values": ["gk_foundation", "gravityview", "gravityimport", "gravitymaps"]
+    },
+    "list-zones": {
+      "label": "part of the entry",
+      "values": ["title", "content", "footer"]
+    },
+    "map-zones": {
+      "label": "part of the entry",
+      "values": ["image", "title", "details", "middle", "footer"]
+    },
+    "form-id": {
+      "label": "form ID",
+      "open": true,
+      "values": ["5"]
+    },
+    "view-id": {
+      "label": "View ID",
+      "open": true,
+      "values": ["123"]
+    },
+    "gravity-forms-configs": {
+      "label": "name of the script data",
+      "open": true,
+      "values": ["gf_legacy", "gf_legacy_multi", "gform_admin_config", "gform_gravityforms", "gform_i18n", "gform_theme_config"]
+    },
+    "gravity-forms-background-processes": {
+      "label": "background process",
+      "open": true,
+      "values": ["wp_gf_entry_bulk_action", "wp_gf_feed_processor", "wp_gf_notifications_processor", "wp_gf_personal_data", "wp_gf_telemetry_processor", "wp_gf_upgrader"]
+    }
+  },
+  "hooks": {
+    "foundation/actions/gk-foundation-scheduler-job-.job_name.-delete": {
+      "vars": {
+        "$job_name": {
+          "label": "job name"
+        }
+      }
+    },
+    "foundation/actions/gk-foundation-scheduler-job-.job_name.-unschedule": {
+      "vars": {
+        "$job_name": {
+          "label": "job name"
+        }
+      }
+    },
+    "foundation/actions/gk-foundation-scheduler-job-.job_name.-unschedule-latest": {
+      "vars": {
+        "$job_name": {
+          "label": "job name"
+        }
+      }
+    },
+    "foundation/actions/gk-foundation-scheduler-job-.name.-paused": {
+      "vars": {
+        "$name": {
+          "label": "job name"
+        }
+      }
+    },
+    "foundation/actions/gk-foundation-scheduler-job-.name.-unpaused": {
+      "vars": {
+        "$name": {
+          "label": "job name"
+        }
+      }
+    },
+    "foundation/actions/gk-foundation-settings-plugin-validation-settingid": {
+      "vars": {
+        "$plugin": {
+          "list": "foundation-settings"
+        },
+        "$setting[id]": {
+          "label": "setting ID"
+        }
+      }
+    },
+    "foundation/filters/gk-foundation-admin-menu-submenu-submenu_itemid-counter": {
+      "vars": {
+        "$submenu_item[id]": {
+          "label": "menu item ID",
+          "open": true,
+          "values": ["gk_licenses", "gk_settings", "gk_background_jobs"]
+        }
+      }
+    },
+    "foundation/filters/gk-foundation-ajax-router-routes": {
+      "vars": {
+        "$router": {
+          "label": "name of the group of AJAX routes",
+          "open": true,
+          "values": ["account_connection", "background_jobs", "licenses", "settings", "gk_exporter", "gk_importer"]
+        }
+      }
+    },
+    "foundation/filters/gk-foundation-products-productslug-action-links": {
+      "vars": {
+        "$product[slug]": {
+          "label": "product slug",
+          "open": true,
+          "values": ["gravityview", "gravityimport"]
+        }
+      }
+    },
+    "foundation/filters/gk-foundation-scheduler-job-.name.-.schedule_type.-enable": {
+      "vars": {
+        "$name": {
+          "label": "job name"
+        },
+        "$schedule_type": {
+          "label": "kind of schedule"
+        }
+      }
+    },
+    "foundation/filters/gk-foundation-scheduler-job-.this-name.-data": {
+      "vars": {
+        "$name": {
+          "label": "job name"
+        }
+      }
+    },
+    "foundation/filters/gk-foundation-scheduler-job-.this-name.-priority": {
+      "vars": {
+        "$name": {
+          "label": "job name"
+        }
+      }
+    },
+    "foundation/filters/gk-foundation-scheduler-job-.this-name.-progress": {
+      "vars": {
+        "$name": {
+          "label": "job name"
+        }
+      }
+    },
+    "foundation/filters/gk-foundation-scheduler-job-.this-name.-unique": {
+      "vars": {
+        "$name": {
+          "label": "job name"
+        }
+      }
+    },
+    "foundation/filters/gk-foundation-scheduler-task-.this-name.-args": {
+      "vars": {
+        "$name": {
+          "label": "task name"
+        }
+      }
+    },
+    "foundation/filters/gk-foundation-scheduler-task-.this-name.-callback": {
+      "vars": {
+        "$name": {
+          "label": "task name"
+        }
+      }
+    },
+    "foundation/filters/gk-foundation-scheduler-task-.this-name.-enabled": {
+      "vars": {
+        "$name": {
+          "label": "task name"
+        }
+      }
+    },
+    "foundation/filters/gk-foundation-settings-plugin-save-before": {
+      "vars": {
+        "$plugin": {
+          "list": "foundation-settings"
+        }
+      }
+    },
+    "foundation/filters/gk-foundation-settings-plugin_id-validation-after": {
+      "vars": {
+        "$plugin_id": {
+          "list": "foundation-settings"
+        }
+      }
+    },
+    "foundation/filters/gk-foundation-settings-plugin_id-validation-before": {
+      "vars": {
+        "$plugin_id": {
+          "list": "foundation-settings"
+        }
+      }
+    },
+    "foundation/filters/gk-foundation-settings-productslug-settings-url": {
+      "vars": {
+        "$product[slug]": {
+          "label": "product slug",
+          "open": true,
+          "values": ["gravityview", "gravityimport"]
+        }
+      }
+    },
+    "foundation/filters/gk-foundation-translations-text_domain-mo-file": {
+      "vars": {
+        "$text_domain": {
+          "label": "plugin text domain",
+          "open": true,
+          "values": ["gk-gravityview", "gk-gravityimport"]
+        }
+      }
+    },
+    "foundation/filters/hook": {
+      "template": "gk/foundation/onboarding/{$product}/{$part}",
+      "vars": {
+        "$product": {
+          "label": "product, or the product and the tour (`product/tour`) for tour content"
+        },
+        "$part": {
+          "label": "part being built: `facts`, `checklist` or `content`"
+        }
+      }
+    },
+    "gravityactions/actions/gk-gravityactions-after_modal_renderaction_key": {
+      "vars": {
+        "$action_key": {
+          "list": "gravityactions-actions"
+        }
+      }
+    },
+    "gravityactions/actions/gk-gravityactions-after_modal_renderview": {
+      "vars": {
+        "$view": {
+          "list": "gravityactions-templates"
+        }
+      }
+    },
+    "gravityactions/actions/gk-gravityactions-before_modal_renderaction_key": {
+      "vars": {
+        "$action_key": {
+          "list": "gravityactions-actions"
+        }
+      }
+    },
+    "gravityactions/actions/gk-gravityactions-before_modal_renderview": {
+      "vars": {
+        "$view": {
+          "list": "gravityactions-templates"
+        }
+      }
+    },
+    "gravityactions/actions/gk-gravityactions-template_after_includehook_name": {
+      "vars": {
+        "$hook_name": {
+          "list": "gravityactions-templates"
+        }
+      }
+    },
+    "gravityactions/actions/gk-gravityactions-template_before_includehook_name": {
+      "vars": {
+        "$hook_name": {
+          "list": "gravityactions-templates"
+        }
+      }
+    },
+    "gravityactions/filters/gk-gravityactions-email_action-get_fieldfield-id": {
+      "vars": {
+        "$field->id": {
+          "label": "field ID",
+          "open": true,
+          "values": ["3"]
+        }
+      }
+    },
+    "gravityactions/filters/gk-gravityactions-pre_modal_renderaction_key": {
+      "vars": {
+        "$action_key": {
+          "list": "gravityactions-actions"
+        }
+      }
+    },
+    "gravityactions/filters/gk-gravityactions-pre_modal_renderview": {
+      "vars": {
+        "$view": {
+          "list": "gravityactions-templates"
+        }
+      }
+    },
+    "gravityactions/filters/gk-gravityactions-template_after_include_htmlhook_name": {
+      "vars": {
+        "$hook_name": {
+          "list": "gravityactions-templates"
+        }
+      }
+    },
+    "gravityactions/filters/gk-gravityactions-template_before_include_htmlhook_name": {
+      "vars": {
+        "$hook_name": {
+          "list": "gravityactions-templates"
+        }
+      }
+    },
+    "gravityactions/filters/gk-gravityactions-template_htmlhook_name": {
+      "vars": {
+        "$hook_name": {
+          "list": "gravityactions-templates"
+        }
+      }
+    },
+    "gravityactions/filters/gk-gravityactions-template_include_htmlhook_name": {
+      "vars": {
+        "$hook_name": {
+          "list": "gravityactions-templates"
+        }
+      }
+    },
+    "gravityactions/filters/gk-gravityactions-template_pre_htmlhook_name": {
+      "vars": {
+        "$hook_name": {
+          "list": "gravityactions-templates"
+        }
+      }
+    },
+    "gravityboard/actions/gk-gravityboard-voting-vote-.action": {
+      "vars": {
+        "$action": {
+          "label": "kind of vote",
+          "values": ["added", "removed"]
+        }
+      }
+    },
+    "gravitycalendar/actions/gravityview-calendar-print-scripts-.feed_id": {
+      "vars": {
+        "$feed_id": {
+          "label": "calendar feed ID",
+          "open": true,
+          "values": ["12"]
+        }
+      }
+    },
+    "gravityedit/filters/gravityview-inline-edit-entry-updated-.type": {
+      "vars": {
+        "$type": {
+          "list": "gravityedit-input-types"
+        }
+      }
+    },
+    "gravityedit/filters/gravityview-inline-edit-input_type-wrapper-attributes": {
+      "vars": {
+        "$input_type": {
+          "list": "gravityedit-input-types"
+        }
+      }
+    },
+    "gravityflow/filters/gravityflow_entry_this-get_type_response_mapping": {
+      "vars": {
+        "$type": {
+          "label": "workflow step type",
+          "open": true,
+          "values": ["webhook", "salesforce"]
+        }
+      }
+    },
+    "gravityflow/filters/gravityflow_shortcode_.apage": {
+      "vars": {
+        "$a[page]": {
+          "label": "`page` attribute of the shortcode",
+          "open": true,
+          "values": ["inbox", "submit", "status", "reports"]
+        }
+      }
+    },
+    "gravityflow/filters/gravityflow_this-get_type_form": {
+      "vars": {
+        "$type": {
+          "list": "gravityflow-step-types"
+        }
+      }
+    },
+    "gravityforms/actions/gform_after_create_post_args": {
+      "template": "gform_after_create_post",
+      "suffixes": ["$form_id"]
+    },
+    "gravityforms/actions/gform_after_submission_args": {
+      "template": "gform_after_submission",
+      "suffixes": ["$form_id"]
+    },
+    "gravityforms/actions/gform_export_page_view": {
+      "vars": {
+        "$view": {
+          "label": "slug of a custom Import/Export tab"
+        }
+      }
+    },
+    "gravityforms/actions/gform_form_settings_page_subview": {
+      "vars": {
+        "$subview": {
+          "label": "slug of a custom form settings tab"
+        }
+      }
+    },
+    "gravityforms/actions/gform_post_process_args": {
+      "template": "gform_post_process",
+      "suffixes": ["$form_id"]
+    },
+    "gravityforms/actions/gform_post_submission_args": {
+      "template": "gform_post_submission",
+      "suffixes": ["$form_id"]
+    },
+    "gravityforms/actions/gform_pre_submission_args": {
+      "template": "gform_pre_submission",
+      "suffixes": ["$form_id"]
+    },
+    "gravityforms/actions/gform_settings_.str_replace_subview": {
+      "vars": {
+        "$subview": {
+          "label": "slug of a custom settings tab, with spaces changed to underscores"
+        }
+      }
+    },
+    "gravityforms/actions/gform_slug_error": {
+      "vars": {
+        "$slug": {
+          "label": "add-on slug without `gravityforms`",
+          "open": true,
+          "values": ["stripe", "mailchimp"]
+        }
+      }
+    },
+    "gravityforms/actions/gform_system_status_page_subview": {
+      "vars": {
+        "$subview": {
+          "label": "slug of a custom System Status tab"
+        }
+      }
+    },
+    "gravityforms/actions/gform_update_property_name": {
+      "vars": {
+        "$property_name": {
+          "label": "entry property",
+          "open": true,
+          "values": ["date_updated", "is_read", "is_starred", "payment_status", "post_id", "source_url", "status", "user_agent"]
+        }
+      }
+    },
+    "gravityforms/actions/this-identifier._batch_deleted": {
+      "vars": {
+        "$identifier": {
+          "list": "gravity-forms-background-processes"
+        }
+      }
+    },
+    "gravityforms/actions/this-identifier._batch_saved": {
+      "vars": {
+        "$identifier": {
+          "list": "gravity-forms-background-processes"
+        }
+      }
+    },
+    "gravityforms/actions/this-identifier._batch_updated": {
+      "vars": {
+        "$identifier": {
+          "list": "gravity-forms-background-processes"
+        }
+      }
+    },
+    "gravityforms/actions/this-identifier._process_locked": {
+      "vars": {
+        "$identifier": {
+          "list": "gravity-forms-background-processes"
+        }
+      }
+    },
+    "gravityforms/actions/this-identifier._process_unlocked": {
+      "vars": {
+        "$identifier": {
+          "list": "gravity-forms-background-processes"
+        }
+      }
+    },
+    "gravityforms/filters/filter": {
+      "template": "gform_confirmation",
+      "suffixes": ["$form_id"]
+    },
+    "gravityforms/filters/gform_addon_app_navigation_.this-get_slug": {
+      "vars": {
+        "$slug": {
+          "label": "add-on slug",
+          "open": true,
+          "values": ["gravityflow"]
+        }
+      }
+    },
+    "gravityforms/filters/gform_addon_app_settings_menu_.this-get_slug": {
+      "vars": {
+        "$slug": {
+          "label": "add-on slug",
+          "open": true,
+          "values": ["gravityflow"]
+        }
+      }
+    },
+    "gravityforms/filters/gform_app_menu_position_.this-get_slug": {
+      "vars": {
+        "$slug": {
+          "label": "add-on slug",
+          "open": true,
+          "values": ["gravityflow"]
+        }
+      }
+    },
+    "gravityforms/filters/gform_config_data_.this-name": {
+      "vars": {
+        "$name": {
+          "list": "gravity-forms-configs"
+        }
+      }
+    },
+    "gravityforms/filters/gform_entry_post_save_args": {
+      "template": "gform_entry_post_save",
+      "suffixes": ["$form_id"]
+    },
+    "gravityforms/filters/gform_localized_script_data_.name": {
+      "vars": {
+        "$name": {
+          "list": "gravity-forms-configs"
+        }
+      }
+    },
+    "gravityforms/filters/gform_pre_submission_filter_args": {
+      "template": "gform_pre_submission_filter",
+      "suffixes": ["$form_id"]
+    },
+    "gravityforms/filters/gform_pre_validation_args": {
+      "template": "gform_pre_validation",
+      "suffixes": ["$form_id"]
+    },
+    "gravityforms/filters/gform_progress_steps_formid": {
+      "vars": {
+        "$form[id]": {
+          "list": "form-id"
+        }
+      }
+    },
+    "gravityforms/filters/gform_review_page_args": {
+      "template": "gform_review_page",
+      "suffixes": ["$form_id"]
+    },
+    "gravityforms/filters/gform_rich_text_editor_buttons.mce_filter": {
+      "names": ["gform_rich_text_editor_buttons"],
+      "vars": {
+        "$mce_filter": {
+          "label": "toolbar row, and is empty for the first row",
+          "values": ["_row_two", "_row_three", "_row_four"]
+        }
+      }
+    },
+    "gravityforms/filters/gform_shortcode_action": {
+      "vars": {
+        "$action": {
+          "label": "`action` attribute of the shortcode",
+          "open": true,
+          "values": ["form", "conditional"]
+        }
+      }
+    },
+    "gravityforms/filters/gform_validation_args": {
+      "template": "gform_validation",
+      "suffixes": ["$form_id"]
+    },
+    "gravityforms/filters/gform_webapi_authentication_required_.endpoint": {
+      "vars": {
+        "$endpoint": {
+          "label": "request method and endpoint",
+          "open": true,
+          "values": ["get_forms", "post_forms", "get_forms_entries", "post_forms_submissions"]
+        }
+      }
+    },
+    "gravityforms/filters/tag_args": {
+      "template": "gform_{$short_slug}_is_valid_payment_amount",
+      "suffixes": ["$form_id"],
+      "vars": {
+        "$short_slug": {
+          "label": "add-on slug without `gravityforms`",
+          "open": true,
+          "values": ["stripe", "paypal"]
+        }
+      }
+    },
+    "gravityforms/filters/this-_slug._feed_actions": {
+      "vars": {
+        "$slug": {
+          "label": "add-on slug",
+          "open": true,
+          "values": ["gravityflow", "gravityformsstripe"]
+        }
+      }
+    },
+    "gravityforms/filters/this-identifier._chain_id_arg_name": {
+      "vars": {
+        "$identifier": {
+          "list": "gravity-forms-background-processes"
+        }
+      }
+    },
+    "gravityforms/filters/this-identifier._post_args": {
+      "vars": {
+        "$identifier": {
+          "list": "gravity-forms-background-processes"
+        }
+      }
+    },
+    "gravityforms/filters/this-identifier._pre_dispatch": {
+      "vars": {
+        "$identifier": {
+          "list": "gravity-forms-background-processes"
+        }
+      }
+    },
+    "gravityforms/filters/this-identifier._query_args": {
+      "vars": {
+        "$identifier": {
+          "list": "gravity-forms-background-processes"
+        }
+      }
+    },
+    "gravityforms/filters/this-identifier._query_url": {
+      "vars": {
+        "$identifier": {
+          "list": "gravity-forms-background-processes"
+        }
+      }
+    },
+    "gravityforms/filters/this-identifier._should_continue": {
+      "vars": {
+        "$identifier": {
+          "list": "gravity-forms-background-processes"
+        }
+      }
+    },
+    "gravityforms/filters/this-identifier._wp_die": {
+      "vars": {
+        "$identifier": {
+          "list": "gravity-forms-background-processes"
+        }
+      }
+    },
+    "gravityimport/actions/gravityview-import-process-batchstatus": {
+      "vars": {
+        "$batch[status]": {
+          "label": "new status of the import",
+          "values": ["parsed", "process", "processing", "done", "error", "halted", "rolledback"]
+        }
+      }
+    },
+    "gravityview-datatables/filters/gravityview-datatables-button_.button": {
+      "vars": {
+        "$button": {
+          "label": "export button",
+          "values": ["copy", "csv", "excel", "pdf", "print", "colvis"]
+        }
+      }
+    },
+    "gravityview-maps/actions/sprintfgravityview-template-map-entrysafterzone": {
+      "template": "gravityview/template/map/entry/{$zone}/after",
+      "names": ["gravityview/template/map/entry/after"],
+      "vars": {
+        "$zone": {
+          "list": "map-zones"
+        }
+      }
+    },
+    "gravityview-maps/actions/sprintfgravityview-template-map-entrysbeforezone": {
+      "template": "gravityview/template/map/entry/{$zone}/before",
+      "names": ["gravityview/template/map/entry/before"],
+      "vars": {
+        "$zone": {
+          "list": "map-zones"
+        }
+      }
+    },
+    "gravityview-maps/actions/sprintfgravityview_map_entrysafterzone": {
+      "template": "gravityview_map_entry_{$zone}_after",
+      "names": ["gravityview_map_entry_after"],
+      "vars": {
+        "$zone": {
+          "list": "map-zones"
+        }
+      }
+    },
+    "gravityview-maps/actions/sprintfgravityview_map_entrysbeforezone": {
+      "template": "gravityview_map_entry_{$zone}_before",
+      "names": ["gravityview_map_entry_before"],
+      "vars": {
+        "$zone": {
+          "list": "map-zones"
+        }
+      }
+    },
+    "gravityview-maps/filters/gravityview-maps-geocoding-providers-.setting.-api_key": {
+      "vars": {
+        "$setting": {
+          "label": "map provider and its key setting",
+          "values": ["google_maps/key", "google_maps/key_unrestricted", "google_maps/business/client_id", "google_maps/business/key", "bing_maps/key", "mapquest/key"]
+        }
+      }
+    },
+    "gravityview-maps/filters/gravityview-maps-infowindow-pre_html-value-.tag": {
+      "vars": {
+        "$tag": {
+          "label": "placeholder in the info window",
+          "open": true,
+          "values": ["img", "title", "img_src", "container_class", "link_atts", "content", "link_open", "link_close", "entry_url"]
+        }
+      }
+    },
+    "gravityview-ratings-reviews/filters/comment_form_field_name": {
+      "vars": {
+        "$name": {
+          "label": "comment form field",
+          "open": true,
+          "values": ["author", "email", "url"]
+        }
+      }
+    },
+    "gravityview/actions/gk-gravityview-bulk-actions-.event": {
+      "vars": {
+        "$event": {
+          "label": "event",
+          "values": ["job-started", "job-completed", "job-failed", "job-canceled", "result-dismissed"]
+        }
+      }
+    },
+    "gravityview/actions/gravityview-approve_entries-.action": {
+      "vars": {
+        "$action": {
+          "label": "new approval status",
+          "values": ["approved", "disapproved", "unapproved"]
+        }
+      }
+    },
+    "gravityview/actions/gravityview_render_entry_.view-ID": {
+      "vars": {
+        "$view->ID": {
+          "list": "view-id"
+        }
+      }
+    },
+    "gravityview/actions/hook": {
+      "skip": "Passes along any deprecated action, so it has no name of its own."
+    },
+    "gravityview/actions/sprintfgravityview-template-list-entrysafterzone": {
+      "template": "gravityview/template/list/entry/{$zone}/after",
+      "names": ["gravityview/template/list/entry/after"],
+      "vars": {
+        "$zone": {
+          "list": "list-zones"
+        }
+      }
+    },
+    "gravityview/actions/sprintfgravityview-template-list-entrysbeforezone": {
+      "template": "gravityview/template/list/entry/{$zone}/before",
+      "names": ["gravityview/template/list/entry/before"],
+      "vars": {
+        "$zone": {
+          "list": "list-zones"
+        }
+      }
+    },
+    "gravityview/actions/sprintfgravityview_list_entrysafterzone": {
+      "template": "gravityview_list_entry_{$zone}_after",
+      "names": ["gravityview_list_entry_after"],
+      "vars": {
+        "$zone": {
+          "list": "list-zones"
+        }
+      }
+    },
+    "gravityview/actions/sprintfgravityview_list_entrysbeforezone": {
+      "template": "gravityview_list_entry_{$zone}_before",
+      "names": ["gravityview_list_entry_before"],
+      "vars": {
+        "$zone": {
+          "list": "list-zones"
+        }
+      }
+    },
+    "gravityview/actions/sprintfgravityview_log_s_testaction": {
+      "vars": {
+        "$action": {
+          "label": "log level",
+          "values": ["error", "debug"]
+        }
+      }
+    },
+    "gravityview/filters/gk-gravityview-search-datepicker-bound": {
+      "vars": {
+        "$bound": {
+          "label": "limit",
+          "values": ["min-date", "max-date"]
+        }
+      }
+    },
+    "gravityview/filters/gk-gravityview-theme-view-view_id-important": {
+      "vars": {
+        "$view_id": {
+          "list": "view-id"
+        }
+      }
+    },
+    "gravityview/filters/gk-gravityview-theme-view-view_id-overrides": {
+      "vars": {
+        "$view_id": {
+          "list": "view-id"
+        }
+      }
+    },
+    "gravityview/filters/gravityview-edit_entry-field_value_.field-type": {
+      "vars": {
+        "$field->type": {
+          "list": "gravity-forms-field-types"
+        }
+      }
+    },
+    "gravityview/filters/gravityview-field-this-type-value": {
+      "vars": {
+        "$type": {
+          "list": "gravityview-field-types"
+        }
+      }
+    },
+    "gravityview/filters/gravityview-field_output-context-.tag": {
+      "vars": {
+        "$tag": {
+          "label": "placeholder in the field HTML"
+        }
+      }
+    },
+    "gravityview/filters/gravityview-get_users-.context": {
+      "vars": {
+        "$context": {
+          "label": "place the user list is for",
+          "open": true,
+          "values": ["change_entry_creator", "search_widget"]
+        }
+      }
+    },
+    "gravityview/filters/gravityview-lightbox-provider-.staticslug.-settings": {
+      "vars": {
+        "$slug": {
+          "label": "lightbox script",
+          "open": true,
+          "values": ["fancybox"]
+        }
+      }
+    },
+    "gravityview/filters/gravityview-merge_tags-get-esc_html-.property": {
+      "vars": {
+        "$property": {
+          "label": "property named in the `{get}` merge tag"
+        }
+      }
+    },
+    "gravityview/filters/gravityview-merge_tags-get-value-.property": {
+      "vars": {
+        "$property": {
+          "label": "property named in the `{get}` merge tag"
+        }
+      }
+    },
+    "gravityview/filters/gravityview-option-output-option_type": {
+      "vars": {
+        "$option_type": {
+          "list": "setting-types"
+        }
+      }
+    },
+    "gravityview/filters/gravityview-output-.file_type.-filename": {
+      "vars": {
+        "$file_type": {
+          "label": "file type",
+          "values": ["csv", "tsv"]
+        }
+      }
+    },
+    "gravityview/filters/gravityview-output-.format.-filename": {
+      "vars": {
+        "$format": {
+          "label": "file type",
+          "values": ["csv", "tsv"]
+        }
+      }
+    },
+    "gravityview/filters/gravityview-plugin-feature-feature": {
+      "vars": {
+        "$feature": {
+          "label": "feature",
+          "values": ["gfquery", "joins", "unions", "rest_api"]
+        }
+      }
+    },
+    "gravityview/filters/gravityview-setting-class-field_type": {
+      "vars": {
+        "$field_type": {
+          "list": "setting-types"
+        }
+      }
+    },
+    "gravityview/filters/gravityview-shortcode-detail-.detail": {
+      "vars": {
+        "$detail": {
+          "label": "`detail` attribute of the shortcode",
+          "open": true,
+          "values": ["total_entries", "first_entry", "last_entry", "page_size"]
+        }
+      }
+    },
+    "gravityview/filters/gravityview-shortcode-detail-key": {
+      "vars": {
+        "$key": {
+          "label": "`detail` attribute of the shortcode",
+          "open": true,
+          "values": ["total_entries", "first_entry", "last_entry", "page_size"]
+        }
+      }
+    },
+    "gravityview/filters/gravityview-template-field-field-type-output": {
+      "vars": {
+        "$field->type": {
+          "list": "gravityview-field-types"
+        }
+      }
+    },
+    "gravityview/filters/gravityview_cache_time_.filter_name": {
+      "vars": {
+        "$filter_name": {
+          "label": "kind of cached data",
+          "open": true,
+          "values": ["entries", "datatables_output"]
+        }
+      }
+    },
+    "gravityview/filters/gravityview_field_entry_value_field-type": {
+      "vars": {
+        "$field->type": {
+          "list": "gravityview-field-types"
+        }
+      }
+    },
+    "gravityview/filters/gravityview_field_entry_value_field-type_pre_link": {
+      "vars": {
+        "$field->type": {
+          "list": "gravityview-field-types"
+        }
+      }
+    },
+    "gravityview/filters/gravityview_get_entries_view_id": {
+      "vars": {
+        "$view_id": {
+          "list": "view-id"
+        }
+      }
+    },
+    "gravityview/filters/gravityview_get_view_entries_.template_slug": {
+      "vars": {
+        "$template_slug": {
+          "label": "layout",
+          "open": true,
+          "values": ["table", "list", "fallback-table"]
+        }
+      }
+    },
+    "gravityview/filters/gravityview_noconflict_type": {
+      "vars": {
+        "$type": {
+          "label": "kind of file",
+          "values": ["scripts", "styles"]
+        }
+      }
+    },
+    "gravityview/filters/gravityview_template_field_type_options": {
+      "vars": {
+        "$field_type": {
+          "label": "kind of item being set up",
+          "open": true,
+          "values": ["field", "widget"]
+        }
+      }
+    },
+    "gravityview/filters/gravityview_template_input_type_options": {
+      "vars": {
+        "$input_type": {
+          "list": "gravityview-field-types"
+        }
+      }
+    },
+    "gravityview/filters/hook": {
+      "skip": "Passes along any deprecated filter, so it has no name of its own."
+    },
+    "gravityview/filters/hook_name": {
+      "template": "gravityview_template_slug_{$template_id}",
+      "vars": {
+        "$template_id": {
+          "label": "layout ID",
+          "open": true,
+          "values": ["default_table"]
+        }
+      }
+    },
+    "gravityview/filters/this-filter_prefix._get_template_part": {
+      "vars": {
+        "$filter_prefix": {
+          "label": "kind of template",
+          "values": ["gravityview", "gravityview/template/views", "gravityview/template/entries", "gravityview/template/fields"]
+        }
+      }
+    },
+    "gravityview/filters/this-filter_prefix._template_paths": {
+      "vars": {
+        "$filter_prefix": {
+          "label": "kind of template",
+          "values": ["gravityview", "gravityview/template/views", "gravityview/template/entries", "gravityview/template/fields"]
+        }
+      }
+    }
+  }
+}
