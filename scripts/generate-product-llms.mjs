@@ -43,17 +43,18 @@ function generateHookExample(hook) {
   const params = hook.parameters || [];
   const paramList = params.map(p => `$${p.name}`).join(', ');
   const paramCount = params.length;
+  const name = hook.names?.[0] ?? hook.name;
 
   if (hook.type === 'action') {
     return `\`\`\`php
-add_action( '${hook.name}', function(${paramList}) {
+add_action( '${name}', function(${paramList}) {
     // Your code here
 }${paramCount > 0 ? `, 10, ${paramCount}` : ''} );
 \`\`\``;
   } else {
     const returnVar = params[0]?.name || 'value';
     return `\`\`\`php
-add_filter( '${hook.name}', function(${paramList}) {
+add_filter( '${name}', function(${paramList}) {
     // Modify $${returnVar} as needed
     return $${returnVar};
 }${paramCount > 0 ? `, 10, ${paramCount}` : ''} );

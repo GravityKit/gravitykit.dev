@@ -219,7 +219,8 @@ function parseHookFile(filePath, productId, hookType) {
     // Try to get from the heading first (most reliable)
     const headingMatch = content.match(/^# (?:Action|Filter):\s*(.+)$/m);
     if (headingMatch) {
-      return headingMatch[1].trim();
+      // The heading escapes braces for Markdown; the name must not.
+      return headingMatch[1].trim().replace(/\\([{}])/g, '$1');
     }
 
     // Fall back to sidebar_label which usually has the real name
@@ -233,6 +234,10 @@ function parseHookFile(filePath, productId, hookType) {
   };
 
   const hookName = getActualHookName();
+
+  // Real names of a hook with a variable in its name, from scripts/lib/dynamic-hooks.mjs
+  const namesMatch = frontmatter.match(/^hook_names:\s*(\[.*\])$/m);
+  const names = namesMatch ? JSON.parse(namesMatch[1]) : [];
 
   // Extract parameters table FIRST (needed for description generation)
   const params = [];
@@ -270,7 +275,7 @@ function parseHookFile(filePath, productId, hookType) {
   }
 
   // Generate usage example for JSON
-  const example = generateExample(hookName, hookType, params);
+  const example = generateExample(names[0] ?? hookName, hookType, params);
 
   // Extract since version
   const sinceMatch = content.match(/### Since\n\n-\s*(.+)/);
@@ -286,6 +291,7 @@ function parseHookFile(filePath, productId, hookType) {
   return {
     id: getId(),           // File ID for URL construction
     name: hookName,        // Actual hook name (e.g., "gk/gravityactions/after_modal_render")
+    ...(names.length > 0 && { names }), // Real names, when `name` holds a variable
     type: hookType,
     product: productId,
     description,
