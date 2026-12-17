@@ -371,6 +371,16 @@
       "isFree": true
     },
     {
+      "id": "gravity-forms-business-hours",
+      "repo": "GravityKit/Gravity-Forms-Business-Hours",
+      "label": "Business Hours",
+      "title": "Business Hours for Gravity Forms",
+      "description": "Add a Business Hours field and show when a business is open.",
+      "category": "gravity-forms",
+      "purchaseUrl": "https://wordpress.org/plugins/gravity-forms-business-hours/",
+      "isFree": true
+    },
+    {
       "id": "pdf-for-gravityview",
       "branch": "main",
       "repo": "GravityPDF/pdf-for-gravityview",
